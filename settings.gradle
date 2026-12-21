@@ -9,6 +9,6 @@ buildscript {
     mavenCentral()
   }
   dependencies {
-    classpath 'org.codehaus.plexus:plexus-xml:4.2.1'
+    classpath 'org.codehaus.plexus:plexus-xml:4.2.2'
   }
 }
