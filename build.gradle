@@ -88,6 +88,15 @@ dependencies {
   // Brought in transitively via spring-boot-starter-web; >=11.0.0-M1,<11.0.22 are vulnerable
   implementation 'org.apache.tomcat.embed:tomcat-embed-core:11.0.30'
 
+  // Security: transitive pin, as a constraint so guava does not become a direct dependency. It comes
+  // from cp-audit-filter-springboot via io.swagger:swagger-core:1.6.12 at 32.1.3. Remove once the
+  // audit starter brings a fixed version.
+  constraints {
+    implementation('com.google.guava:guava:33.8.0-jre') {
+      because 'CVE-2026-102554, fixed in 33.7.2'
+    }
+  }
+
   // --- Test: Testcontainers Postgres (versions from the testcontainers BOM Spring Boot imports;
   // 2.x module names carry the `testcontainers-` prefix) ---
   testImplementation 'org.testcontainers:testcontainers-postgresql'
