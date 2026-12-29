@@ -108,7 +108,7 @@ dependencies {
 
   // usersgroups stub for the authorisation IT. The standalone, shaded artefact: the plain one drags
   // Jetty and Jackson 2 onto the test classpath beside the Jackson 3 stack this service runs on.
-  testImplementation 'org.wiremock:wiremock-standalone:3.13.2'
+  testImplementation 'org.wiremock:wiremock-standalone:3.13.3'
 
   // Parses results-store-openapi.yaml in OpenApiDocumentTest as the audit library parses it at
   // runtime. The audit starter already brings this version onto the runtime classpath; declared here
